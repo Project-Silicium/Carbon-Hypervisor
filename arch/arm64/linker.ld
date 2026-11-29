@@ -14,7 +14,6 @@ SECTIONS
 
     .data : {
         *(.data*)
-        *(COMMON)
     }
 
     . = ALIGN(16);
@@ -22,5 +21,13 @@ SECTIONS
         __stack_bottom = .;
         . += 0x4000;
         __stack_top = .;
+        . += 7 * 0x2000; // Should have a specific core count passed through.
+        __stack_end = .;
     }
+
+    .bss : {
+        *(.bss*)
+        *(COMMON)
+    }
+    .image_end : { BYTE(0) }
 }
