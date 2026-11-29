@@ -2,6 +2,7 @@
 #include <stdbool.h>
 
 #include <psci_trampoline.h>
+#include <platform.h>
 
 static
 int
@@ -35,19 +36,33 @@ emit_load_imm64 (
   return n;
 }
 
-void
+__attribute__((weak))
+int
+platform_secondary_handoff (uint32_t *code)
+{
+  (void)code;
+  return 0;
+}
+
+bool
 generate_trampoline (
   uint64_t *location,
   uint64_t  entry_point,
   uint64_t  context_id)
 {
-  int n = 0;
+  int n;
 
   // Set Code Location
   uint32_t *code = (uint32_t *)location;
+
+  n = platform_secondary_handoff (code);
+  if (n < 0 || n > (int)(PSCI_TRAMPOLINE_SIZE / sizeof (uint32_t)) - 9) {
+    return false;
+  }
 
   // Create Dynamic Trampoline
   n += emit_load_imm64 (code + n, 0,  context_id);
   n += emit_load_imm64 (code + n, 16, entry_point);
   code[n++] = BR (16);
+  return true;
 }

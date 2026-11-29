@@ -15,6 +15,9 @@ platform_power_off (void);
 void
 platform_reboot (void);
 
+int
+platform_secondary_handoff (uint32_t *code);
+
 void
 platform_main (void);
 

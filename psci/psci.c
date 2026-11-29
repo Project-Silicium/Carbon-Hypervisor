@@ -8,7 +8,7 @@
 //
 // Dynamic Trampoline Code
 //
-static uint64_t trampoline_code[8][8] = {0};
+static uint64_t trampoline_code[8][PSCI_TRAMPOLINE_SIZE / sizeof (uint64_t)] = {0};
 
 uint32_t
 psci_version (void)
@@ -70,7 +70,9 @@ psci_cpu_on (
   }
 
   // Generate Trampoline
-  generate_trampoline (trampoline_code[core_index], entry_point_address, context_id);
+  if (!generate_trampoline (trampoline_code[core_index], entry_point_address, context_id)) {
+    return PSCI_INTERNAL_FAILURE;
+  }
 
   // Call EL3 Monitor
   return (int64_t)el3_call_smc (PSCI_CPU_ON_64, target_cpu, (uint64_t)trampoline_code[core_index], 0);
