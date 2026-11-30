@@ -20,6 +20,13 @@
 #define SWRESET                         0x0400
 #define PS_HOLD_CONTROL                 0x330C
 
+// Physical CPU power banks
+#define CPU0_STATUS                     0x2004
+#define CPU0_OPTION                     0x2008
+#define CPU_BANK_STRIDE                 0x0080
+#define CPU_STATUS_POWER_MASK           0x000F
+#define ENABLE_AUTO_WAKEUP_INT_REQ      (1 << 8)
+
 //
 // PS_HOLD_CONTROL Register Bits
 //
