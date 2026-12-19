@@ -50,5 +50,11 @@ platform_reboot (void)
 void
 platform_main (void)
 {
-  // Nothing to do here.
+  uint32_t pwr_reg = 0;
+
+  // Enable Secondary CPU Cluster
+  pwr_reg = readl (PMU_BASE + CPU_QCH_CLUSTER1_NONCPU_SYS_PWR_REG);
+  pwr_reg &= ~CLUSTER1_NONCPU_SYS_PWR_REG_MASK;
+  pwr_reg |= CLUSTER1_NONCPU_SYS_PWR_REG_VALUE;
+  writel (pwr_reg, PMU_BASE + CPU_QCH_CLUSTER1_NONCPU_SYS_PWR_REG);
 }
